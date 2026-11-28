@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qual música do KATSEYE é você?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --rosa:#ffc6e0; --lilas:#dcc8ff; --azul:#c4e4ff; --pessego:#ffdcc4;
+    --tinta:#5b3f8c; --tinta-suave:#8a6fb5; --pink:#ff6fae; --branco:rgba(255,255,255,.78);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    color:var(--tinta);
+    background:linear-gradient(160deg,var(--rosa) 0%,var(--lilas) 35%,var(--azul) 68%,var(--pessego) 100%);
+    background-size:220% 220%;
+    animation:fundo 16s ease-in-out infinite alternate;
+    min-height:100dvh; overflow-x:hidden;
+  }
+  @keyframes fundo{from{background-position:0% 0%}to{background-position:100% 100%}}
+
+  /* decoração */
+  .deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .deco svg{position:absolute;opacity:.85;animation:piscar 3.2s ease-in-out infinite}
+  .deco .h{animation:flutuar 6s ease-in-out infinite}
+  @keyframes piscar{0%,100%{transform:scale(.6) rotate(0);opacity:.35}50%{transform:scale(1.1) rotate(20deg);opacity:.95}}
+  @keyframes flutuar{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+
+  main{
+    position:relative;z-index:1;
+    max-width:480px;margin:0 auto;min-height:100dvh;
+    padding:22px 18px 16px;display:flex;flex-direction:column;
+  }
+  .tela{flex:1;display:none;flex-direction:column;justify-content:center;gap:18px;animation:entrar .45s ease both}
+  .tela.ativa{display:flex}
+  @keyframes entrar{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .cartao{
+    background:var(--branco);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-radius:28px;padding:26px 20px;text-align:center;
+    box-shadow:0 12px 34px rgba(140,90,190,.18);border:2px solid rgba(255,255,255,.9);
+  }
+  .mini{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+  h1{font-size:clamp(1.9rem,8.5vw,2.5rem);font-weight:800;line-height:1.12;margin:8px 0 10px}
+  h1 span{color:var(--pink)}
+  p.sub{font-size:1.02rem;font-weight:500;color:var(--tinta-suave);line-height:1.45}
+
+  button{font-family:inherit;cursor:pointer;border:none}
+  .btn-principal{
+    width:100%;min-height:62px;border-radius:999px;font-size:1.2rem;font-weight:800;color:#fff;
+    background:linear-gradient(90deg,#ff7fb8,#b48cff);
+    box-shadow:0 10px 22px rgba(190,110,220,.35);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-principal:active{transform:scale(.97);box-shadow:0 5px 12px rgba(190,110,220,.3)}
+  .pulsa{animation:pulsa 1.8s ease-in-out infinite}
+  @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+
+  /* perguntas */
+  .topo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9rem;color:var(--tinta-suave)}
+  .barra{flex:1;height:12px;border-radius:999px;background:rgba(255,255,255,.65);overflow:hidden}
+  .barra i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ff8fc2,#b99bff);transition:width .4s ease}
+  h2{font-size:clamp(1.35rem,6.2vw,1.7rem);font-weight:800;line-height:1.2}
+  .opcoes{display:flex;flex-direction:column;gap:12px}
+  .opcao{
+    display:flex;align-items:center;gap:12px;text-align:left;
+    width:100%;min-height:64px;padding:12px 16px;border-radius:22px;
+    background:rgba(255,255,255,.86);border:2.5px solid rgba(255,255,255,.95);
+    color:var(--tinta);font-size:1.03rem;font-weight:600;line-height:1.25;
+    box-shadow:0 6px 16px rgba(140,90,190,.14);
+    transition:transform .15s ease, background .2s ease, border-color .2s ease;
+    animation:entrar .4s ease both;
+  }
+  .opcao:nth-child(2){animation-delay:.06s}.opcao:nth-child(3){animation-delay:.12s}.opcao:nth-child(4){animation-delay:.18s}
+  .opcao .emo{font-size:1.6rem;flex:none;width:36px;text-align:center}
+  .opcao:active{transform:scale(.97)}
+  .opcao.escolhida{background:#ffe3f1;border-color:var(--pink);transform:scale(1.02)}
+
+  /* resultado */
+  .res-emo{font-size:3.6rem;line-height:1;animation:pular .9s cubic-bezier(.3,1.6,.5,1) both}
+  @keyframes pular{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+  .res-nome{
+    font-size:clamp(2.6rem,13vw,3.6rem);font-weight:800;line-height:1.05;margin:6px 0 4px;
+    background:linear-gradient(90deg,#ff5fa8,#9a6bff);-webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:pular .8s .12s cubic-bezier(.3,1.5,.5,1) both;
+  }
+  .res-tag{display:inline-block;margin:6px 0 12px;padding:6px 14px;border-radius:999px;background:#fff;font-weight:700;font-size:.92rem;color:var(--pink)}
+  .res-desc{font-size:1.05rem;font-weight:500;line-height:1.5}
+  .convite{font-size:1.02rem;font-weight:700;text-align:center;line-height:1.45}
+
+  footer{position:relative;z-index:1;text-align:center;padding-top:16px;font-weight:800;font-size:.98rem;color:var(--pink)}
+  footer small{display:block;margin-top:4px;font-weight:500;font-size:.68rem;color:var(--tinta-suave);opacity:.85}
+
+  .btn-sec{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:999px;
+    background:rgba(255,255,255,.9);border:2.5px solid var(--pink);color:var(--pink);
+    font-size:1.08rem;font-weight:800;text-decoration:none;transition:transform .15s ease;
+  }
+  .btn-sec:active{transform:scale(.97)}
+  .campo{
+    width:100%;min-height:60px;margin-top:16px;border-radius:20px;border:2.5px solid #e6d4ff;background:#fff;
+    font-family:inherit;font-size:1.3rem;font-weight:700;color:var(--tinta);text-align:center;letter-spacing:.08em;text-transform:uppercase;outline:none;
+  }
+  .campo:focus{border-color:var(--pink)}
+  .campo::placeholder{color:#c9b6e6;letter-spacing:0;text-transform:none;font-weight:600}
+  .erro{min-height:1.4em;margin-top:10px;font-size:.95rem;font-weight:700;color:#e0457f}
+  .treme{animation:treme .4s ease}
+  @keyframes treme{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+  .voltar{display:inline-block;margin-top:8px;font-size:.9rem;font-weight:700;color:var(--tinta-suave);text-decoration:none}
+  .chuva{position:fixed;top:-30px;z-index:2;pointer-events:none;animation:cair linear forwards}
+  @keyframes cair{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="deco" id="deco" aria-hidden="true"></div>
+
+<main>
+  <!-- início -->
+  <section class="tela ativa" id="senha">
+    <div class="cartao" id="cartaoSenha">
+      <div class="mini">Jogo secreto 🔒</div>
+      <h1>Qual é a <span>palavra secreta</span>?</h1>
+      <p class="sub">Ela está lá no canal Nosso K-pop Favorito. Segue o canal, pega a senha e volta pra jogar!</p>
+      <form id="formSenha" autocomplete="off">
+        <input class="campo" id="campoSenha" type="text" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" placeholder="Digite a senha" aria-label="Palavra secreta">
+        <div class="erro" id="erroSenha" role="alert"></div>
+        <button class="btn-principal" type="submit">Entrar ✨</button>
+      </form>
+    </div>
+    <a class="btn-sec" href="https://whatsapp.com/channel/0029Vb86YsWKgsNpzc0X5e0l" target="_blank" rel="noopener">Pegar a senha no canal ♥</a>
+  </section>
+
+  <section class="tela" id="inicio">
+    <div class="cartao">
+      <div class="mini">Quiz das amigas</div>
+      <h1>Qual música do <span>KATSEYE</span> é você?</h1>
+      <p class="sub">6 perguntinhas rápidas pra descobrir. Responde sem pensar muito!</p>
+    </div>
+    <button class="btn-principal pulsa" id="comecar">Começar ✨</button>
+  </section>
+
+  <!-- perguntas -->
+  <section class="tela" id="quiz">
+    <div class="topo"><span id="conta">1/6</span><div class="barra"><i id="prog"></i></div></div>
+    <div class="cartao"><h2 id="pergunta"></h2></div>
+    <div class="opcoes" id="opcoes"></div>
+  </section>
+
+  <!-- resultado -->
+  <section class="tela" id="resultado">
+    <div class="cartao">
+      <div class="mini">Você é...</div>
+      <div class="res-emo" id="resEmo"></div>
+      <div class="res-nome" id="resNome"></div>
+      <div class="res-tag" id="resTag"></div>
+      <p class="res-desc" id="resDesc"></p>
+    </div>
+    <p class="convite">Manda pras amigas e compara! Segue o canal Nosso K-pop Favorito ♥</p>
+    <a class="btn-sec" href="https://whatsapp.com/channel/0029Vb86YsWKgsNpzc0X5e0l" target="_blank" rel="noopener">Seguir o canal ♥</a>
+    <button class="btn-principal" id="denovo">Jogar de novo 🔁</button>
+  </section>
+
+  <footer>♥ Nosso K-pop Favorito ♥<br><a class="voltar" href="index.html">← Mais jogos e vídeos no Lunaverso</a><small>Quiz de fã, feito só pra diversão. Sem ligação oficial com o grupo.</small></footer>
+</main>
+
+<script>
+(function(){
+  // ===== PALAVRA SECRETA =====
+  // Para trocar a senha, mude a lista abaixo (sem acento, em maiúsculas). Pode ter mais de uma.
+  var SENHAS = ['EYEKONS', 'EYEKON'];
+  var CHAVE = 'nkf-quiz1-liberado';
+
+  var RESULTADOS = {
+    D:{nome:'Debut', emo:'🌟', tag:'Dia de estreia', desc:'Você chega chegando! Todo dia é dia de estreia: entrou na sala, a turma já percebeu. Nasceu pronta pro palco.'},
+    T:{nome:'Touch', emo:'💗', tag:'Apaixonadinha e fofa', desc:'Fofura em pessoa! Você desenha coração em tudo, abraça as amigas e deixa qualquer dia mais docinho.'},
+    N:{nome:'Gnarly', emo:'😎', tag:'Modo poderosa', desc:'Ninguém te segura! Você tem estilo próprio, confiança nas alturas e transforma o corredor da escola em passarela.'},
+    G:{nome:'Gabriela', emo:'🎭', tag:'A dramática da turma', desc:'Sua vida é uma novela (e a gente ama)! Esqueceu o lápis? Tragédia. Tirou 10? Discurso de agradecimento.'},
+    A:{nome:'Animal', emo:'🐯', tag:'Selvagem e cheia de energia', desc:'Bateria infinita! Você corre, pula, dança e ainda pergunta "e agora, o que a gente faz?". Ninguém acompanha!'}
+  };
+
+  // cada opção: [emoji, texto, principal(2 pts), secundária(1 pt)]
+  var PERGUNTAS = [
+    {q:'Qual é o seu lanche favorito?', o:[
+      ['🧀','Pão de queijo quentinho','T','D'],
+      ['🌶️','Salgadinho bem apimentado','A','N'],
+      ['🍫','Bolo de chocolate com MUITA cobertura','G','T'],
+      ['👽','Algo que ninguém nunca provou','N','D']]},
+    {q:'O que você faz no recreio?', o:[
+      ['🏃‍♀️','Corro a quadra inteira sem parar','A','D'],
+      ['🤫','Conto a novidade do dia com muito suspense','G','T'],
+      ['💃','Invento uma coreografia nova','N','A'],
+      ['👋','Saio cumprimentando todo mundo','D','T']]},
+    {q:'Qual é a sua cor de hoje?', o:[
+      ['🌸','Rosa bebê','T','G'],
+      ['✨','Dourado brilhante','D','N'],
+      ['❤️','Vermelho de novela','G','A'],
+      ['💚','Verde-limão neon','A','N']]},
+    {q:'Se você tivesse um superpoder, seria...', o:[
+      ['🥰','Fazer todo mundo sorrir','T','D'],
+      ['⚡','Nunca ficar cansada','A','N'],
+      ['🎤','Arrasar no palco logo na primeira vez','D','G'],
+      ['👑','Confiança no nível máximo','N','D']]},
+    {q:'A professora avisou: prova surpresa! Você...', o:[
+      ['😱','Faz um drama digno de novela','G','A'],
+      ['💅','Respira fundo: "eu arraso"','N','D'],
+      ['💕','Desenha um coraçãozinho na folha antes de começar','T','G'],
+      ['✋','É a primeira a entregar','D','A']]},
+    {q:'No grupo das amigas, você é a que...', o:[
+      ['🐰','Manda figurinha fofa','T','D'],
+      ['🎙️','Manda áudio de 5 minutos','G','T'],
+      ['📲','Manda 30 mensagens seguidas','A','G'],
+      ['🗓️','Decide o passeio e pronto','N','A']]}
+  ];
+
+  var $ = function(id){return document.getElementById(id)};
+  var atual = 0, pontos, ultima, travado = false;
+
+  function mostrar(id){
+    ['senha','inicio','quiz','resultado'].forEach(function(t){$(t).classList.toggle('ativa', t===id)});
+    window.scrollTo(0,0);
+  }
+
+  function iniciar(){
+    atual = 0; pontos = {D:0,T:0,N:0,G:0,A:0}; ultima = {};
+    mostrar('quiz'); desenhar();
+  }
+
+  function desenhar(){
+    var p = PERGUNTAS[atual];
+    travado = false;
+    $('conta').textContent = (atual+1)+'/'+PERGUNTAS.length;
+    $('prog').style.width = (atual/PERGUNTAS.length*100)+'%';
+    $('pergunta').textContent = p.q;
+    var box = $('opcoes'); box.innerHTML = '';
+    p.o.forEach(function(op){
+      var b = document.createElement('button');
+      b.className = 'opcao'; b.type = 'button';
+      var e = document.createElement('span'); e.className='emo'; e.textContent = op[0];
+      var t = document.createElement('span'); t.textContent = op[1];
+      b.appendChild(e); b.appendChild(t);
+      b.addEventListener('click', function(){ escolher(b, op) });
+      box.appendChild(b);
+    });
+  }
+
+  function escolher(botao, op){
+    if(travado) return; travado = true;
+    botao.classList.add('escolhida');
+    pontos[op[2]] += 2; pontos[op[3]] += 1;
+    ultima[op[2]] = atual;
+    setTimeout(function(){
+      atual++;
+      if(atual < PERGUNTAS.length) desenhar(); else finalizar();
+    }, 380);
+  }
+
+  function vencedora(){
+    var melhor = null;
+    Object.keys(pontos).forEach(function(k){
+      if(melhor===null || pontos[k] > pontos[melhor] ||
+        (pontos[k]===pontos[melhor] && (ultima[k]||-1) > (ultima[melhor]||-1))) melhor = k;
+    });
+    return melhor;
+  }
+
+  function finalizar(){
+    var r = RESULTADOS[vencedora()];
+    $('prog').style.width = '100%';
+    $('resEmo').textContent = r.emo;
+    $('resNome').textContent = r.nome;
+    $('resTag').textContent = r.tag;
+    $('resDesc').textContent = r.desc;
+    mostrar('resultado');
+    chuva();
+  }
+
+  // ---------- decoração ----------
+  var ESTRELA = 'M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z';
+  var CORACAO = 'M12 21 C12 21 2 14.5 2 8 C2 4.5 4.7 2.5 7.3 2.5 C9.3 2.5 11 3.6 12 5.3 C13 3.6 14.7 2.5 16.7 2.5 C19.3 2.5 22 4.5 22 8 C22 14.5 12 21 12 21Z';
+  function svg(path, cor, tam){
+    var s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('width',tam); s.setAttribute('height',tam);
+    var p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    p.setAttribute('d',path); p.setAttribute('fill',cor); s.appendChild(p); return s;
+  }
+  (function decorar(){
+    var d = $('deco'), cores = ['#ffffff','#fff3a8','#ff9fcb','#c9a8ff'];
+    for(var i=0;i<22;i++){
+      var cor = i%4===0, el = svg(cor?CORACAO:ESTRELA, cor?'#ff9fcb':cores[i%3===0?1:0], 12+Math.random()*22);
+      if(cor) el.classList.add('h');
+      el.style.left = (Math.random()*96)+'%'; el.style.top = (Math.random()*96)+'%';
+      el.style.animationDelay = (-Math.random()*5)+'s';
+      d.appendChild(el);
+    }
+  })();
+  function chuva(){
+    var cores = ['#ff7fb8','#b48cff','#ffffff','#ffd36e','#8fd0ff'];
+    for(var i=0;i<26;i++){
+      var el = svg(i%2?CORACAO:ESTRELA, cores[i%cores.length], 14+Math.random()*18);
+      el.classList.add('chuva');
+      el.style.left = (Math.random()*100)+'%';
+      el.style.animationDuration = (2+Math.random()*2.2)+'s';
+      el.style.animationDelay = (Math.random()*.8)+'s';
+      document.body.appendChild(el);
+      (function(n){ setTimeout(function(){ n.remove() }, 5500) })(el);
+    }
+  }
+
+  function limpa(t){ return t.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toUpperCase() }
+  $('formSenha').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(SENHAS.indexOf(limpa($('campoSenha').value)) >= 0){
+      try{ localStorage.setItem(CHAVE, SENHAS[0]) }catch(_){}
+      mostrar('inicio');
+    }else{
+      $('erroSenha').textContent = 'Ops, não é essa! A senha certa está no canal 💗';
+      var c = $('cartaoSenha'); c.classList.remove('treme'); void c.offsetWidth; c.classList.add('treme');
+    }
+  });
+  try{ if(localStorage.getItem(CHAVE) === SENHAS[0]) mostrar('inicio') }catch(_){}
+
+  $('comecar').addEventListener('click', iniciar);
+  $('denovo').addEventListener('click', iniciar);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunaverso ♥ Jogos e vídeos da Luna</title>
+<meta name="description" content="Lunaverso: jogos e vídeos dos canais da Luna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--rosa:#ffc6e0;--lilas:#dcc8ff;--azul:#c4e4ff;--pessego:#ffdcc4;--tinta:#5b3f8c;--tinta-suave:#8a6fb5;--pink:#ff6fae}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tinta);
+    background:linear-gradient(160deg,var(--rosa) 0%,var(--lilas) 35%,var(--azul) 68%,var(--pessego) 100%) fixed;
+    min-height:100dvh;overflow-x:hidden;
+  }
+  .deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .deco svg{position:absolute;animation:piscar 3.2s ease-in-out infinite}
+  .deco .h{animation:flutuar 6s ease-in-out infinite}
+  @keyframes piscar{0%,100%{transform:scale(.6);opacity:.35}50%{transform:scale(1.1) rotate(20deg);opacity:.95}}
+  @keyframes flutuar{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-14px) rotate(8deg)}}
+  @keyframes entrar{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  main{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:28px 18px 22px;display:flex;flex-direction:column;gap:18px}
+  header{text-align:center;animation:entrar .5s ease both}
+  .mini{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+  h1{font-size:clamp(2rem,9vw,2.6rem);font-weight:800;line-height:1.1;margin:6px 0 8px}
+  h1 span{background:linear-gradient(90deg,#ff5fa8,#9a6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{font-size:1rem;font-weight:500;color:var(--tinta-suave);line-height:1.45}
+
+  .btn{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;border-radius:999px;
+    font-size:1.12rem;font-weight:800;text-decoration:none;color:#fff;
+    background:linear-gradient(90deg,#ff7fb8,#b48cff);box-shadow:0 10px 22px rgba(190,110,220,.35);
+    transition:transform .15s ease;
+  }
+  .btn:active{transform:scale(.97)}
+  .btn.sec{background:rgba(255,255,255,.9);color:var(--pink);border:2.5px solid var(--pink);box-shadow:none;min-height:54px;font-size:1.02rem}
+
+  h2{font-size:1.25rem;font-weight:800;margin-top:6px;display:flex;align-items:center;gap:8px}
+  .cartao{
+    background:rgba(255,255,255,.8);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-radius:26px;padding:18px;border:2px solid rgba(255,255,255,.9);
+    box-shadow:0 12px 34px rgba(140,90,190,.18);animation:entrar .5s ease both;
+  }
+  .cartao h3{font-size:1.25rem;font-weight:800;line-height:1.2;margin:8px 0 6px}
+  .cartao p{font-size:.98rem;font-weight:500;color:var(--tinta-suave);line-height:1.45;margin-bottom:14px}
+  .selo{display:inline-block;padding:5px 12px;border-radius:999px;background:#ffe3f1;color:var(--pink);font-size:.78rem;font-weight:800}
+  .selo.novo{background:linear-gradient(90deg,#ff7fb8,#b48cff);color:#fff}
+  video{display:block;width:100%;max-width:300px;margin:4px auto 0;border-radius:20px;background:#f3e8ff;aspect-ratio:9/16;box-shadow:0 8px 20px rgba(140,90,190,.2)}
+  .breve{text-align:center;border-style:dashed;border-color:#e3cfff;background:rgba(255,255,255,.5);box-shadow:none}
+  .breve p{margin:0}
+
+  footer{position:relative;z-index:1;text-align:center;padding:6px 18px 26px;font-weight:800;font-size:.98rem;color:var(--pink)}
+  footer small{display:block;margin-top:4px;font-weight:500;font-size:.7rem;color:var(--tinta-suave)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="deco" id="deco" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <div class="mini">O universo da Luna</div>
+    <h1><span>Lunaverso</span> ♥</h1>
+    <p>Jogos e vídeos do canal <b>Nosso K-pop Favorito</b>. A palavra secreta dos jogos sai só lá no canal!</p>
+  </header>
+
+  <a class="btn" href="https://whatsapp.com/channel/0029Vb86YsWKgsNpzc0X5e0l" target="_blank" rel="noopener">Seguir o canal no WhatsApp ♥</a>
+
+  <!-- ===================== JOGOS =====================
+       Para adicionar um jogo novo: copie um bloco <article class="cartao"> inteiro,
+       cole ACIMA do anterior (o mais novo fica em cima) e troque título, texto e link. -->
+  <h2>🎮 Jogos</h2>
+
+  <article class="cartao">
+    <span class="selo novo">Novo</span> <span class="selo">🔒 Precisa da senha</span>
+    <h3>Qual música do KATSEYE é você?</h3>
+    <p>6 perguntinhas pra descobrir se você é Debut, Touch, Gnarly, Gabriela ou Animal.</p>
+    <a class="btn" href="quiz.html">Jogar ✨</a>
+  </article>
+
+  <article class="cartao breve">
+    <p>Em breve tem jogo novo! Fica de olho no canal 👀</p>
+  </article>
+
+  <!-- ===================== VÍDEOS =====================
+       Para adicionar um vídeo: coloque o .mp4 e a capa .jpg na pasta "videos"
+       e copie o bloco abaixo trocando os nomes dos arquivos. -->
+  <h2>🎬 Vídeos</h2>
+
+  <article class="cartao">
+    <span class="selo novo">Novo</span>
+    <h3>Você sabe qual música do KATSEYE é você?</h3>
+    <video controls playsinline muted preload="none" poster="videos/quiz-katseye.jpg">
+      <source src="videos/quiz-katseye.mp4" type="video/mp4">
+    </video>
+  </article>
+
+  <a class="btn sec" href="https://whatsapp.com/channel/0029Vb86YsWKgsNpzc0X5e0l" target="_blank" rel="noopener">Pegar a senha no canal ♥</a>
+</main>
+
+<footer>♥ Lunaverso ♥<small>Página de fã, feita só pra diversão. Sem ligação oficial com nenhum grupo.</small></footer>
+
+<script>
+(function(){
+  var E='M12 0 C13 8 16 11 24 12 C16 13 13 16 12 24 C11 16 8 13 0 12 C8 11 11 8 12 0Z';
+  var C='M12 21 C12 21 2 14.5 2 8 C2 4.5 4.7 2.5 7.3 2.5 C9.3 2.5 11 3.6 12 5.3 C13 3.6 14.7 2.5 16.7 2.5 C19.3 2.5 22 4.5 22 8 C22 14.5 12 21 12 21Z';
+  var d=document.getElementById('deco'), ns='http://www.w3.org/2000/svg';
+  for(var i=0;i<24;i++){
+    var cor=i%4===0, t=12+Math.random()*22, s=document.createElementNS(ns,'svg'), p=document.createElementNS(ns,'path');
+    s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('width',t); s.setAttribute('height',t);
+    p.setAttribute('d',cor?C:E); p.setAttribute('fill',cor?'#ff9fcb':(i%3===0?'#fff3a8':'#ffffff')); s.appendChild(p);
+    if(cor) s.setAttribute('class','h');
+    s.style.left=(Math.random()*96)+'%'; s.style.top=(Math.random()*96)+'%'; s.style.animationDelay=(-Math.random()*5)+'s';
+    d.appendChild(s);
+  }
+})();
+</script>
+</body>
+</html>
